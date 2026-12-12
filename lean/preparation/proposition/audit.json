@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first index, one has an empty prime factorization and the count is zero.",
+      "clause": "factor-count",
+      "conclusion": "The factor count supplies the quantity subtracted from the index in the exponent of the sign.",
+      "definitions": "ArithmeticFunction.cardFactors returns the prime-factor count with repeated factors counted according to their multiplicities.",
+      "dependencies": "The definition uses Mathlib prime-factor counting and the integer coercion displayed in the exponent.",
+      "hypotheses": "The index is positive because the interval in the target starts at one.",
+      "nonvacuity": "Every admitted cutoff includes the index one, so the factor count at one is actually used.",
+      "quantifiers": "The factor count is evaluated separately at each positive natural summation index.",
+      "scope_and_credit": "Sun defines the factor count with multiplicity in the fixed article and uses it in Equation (1.21).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The admissible domain includes one and every noninteger in the interval between one and two.",
+      "clause": "real-cutoff",
+      "conclusion": "For each cutoff satisfying the premise, the succeeding summation must obey the strict upper inequality.",
+      "definitions": "The variable x is the real cutoff. Its floor is used only to select the summation indices.",
+      "dependencies": "The quantifier and premise use Mathlib real numbers, the real numeral one, and real order.",
+      "hypotheses": "The implication assumes precisely that the real cutoff is at least one, with equality permitted.",
+      "nonvacuity": "The real cutoff one satisfies the premise and its summation interval contains the index one.",
+      "quantifiers": "The leading universal ranges over all real cutoffs, including nonintegers.",
+      "scope_and_credit": "Sun states the upper bound for all cutoffs at least one in the latter half of the sentence beginning Moreover.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x equal to one the sum has one term of negative one. At an integer cutoff the term at the cutoff is included.",
+      "clause": "weighted-sum",
+      "conclusion": "The finite sum is the real-valued left side of the strict upper comparison, with a sign of one or negative one at each index.",
+      "definitions": "The summand is negative one to the integer difference of the index and its prime-factor count with multiplicity.",
+      "dependencies": "The target uses Mathlib finite intervals, finite sums, natural floor, prime-factor counting, and real powers with integer exponents.",
+      "hypotheses": "For a real cutoff at least one, its natural floor is at least one and the positive-index interval is defined.",
+      "nonvacuity": "The interval contains the index one for every admissible cutoff, and each included summand is defined.",
+      "quantifiers": "The finite sum visits exactly the natural numbers from one through the floor of each admitted real cutoff.",
+      "scope_and_credit": "Equation (1.21) supplies the parity-weighted sum. The reciprocal weighting from part two is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the right side is twenty-three tenths. At a noninteger cutoff the square root still uses the real cutoff.",
+      "clause": "strict-upper-bound",
+      "conclusion": "The signed sum is strictly smaller than the displayed right side, so equality would violate the target.",
+      "definitions": "The right side is the real square root of the original cutoff multiplied by the exact rational twenty-three tenths.",
+      "dependencies": "The bound uses Mathlib real order, division, multiplication, and Real.sqrt applied to the quantified real variable.",
+      "hypotheses": "The cutoff is at least one, making it positive and within the domain asserted in the original upper-bound clause.",
+      "nonvacuity": "The original claim includes the singleton sum at the admissible cutoff one and extends to all positive real cutoffs from one.",
+      "quantifiers": "The strict upper comparison must hold at each real cutoff included by the leading universal premise.",
+      "scope_and_credit": "The original upper bound is due to Zhi-Wei Sun. The finite computation and sublinear theorem have their own source locations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7c6052d72310b85220237beb02f02ca245d8cf13b83af040ba6ac8c9ba04170f",
+  "repository": "lean4human/L4H-20261212-030916-89FC-ParityWeightedLiouvilleSumHasStrictSquareRootUpperBound",
+  "reviewer_operation": "site-review-Jv98i4p293IwYYWd6EL31p1mMcn_u2Wp_MlbtQITvjc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed Sun article defines the prime-factor count with multiplicity and gives the full summand in Equation (1.21). The second inequality of the sentence beginning Moreover in Hypothesis 1.1(i) states exactly the strict upper bound with coefficient twenty-three tenths for every cutoff at least one. The frozen source and Lean encode that entire clause through the positive index interval, integer exponent, inclusive real premise, and strict real comparison. The neighboring positivity and lower-bound claims are independently stated with their own thresholds. The paper reports finite computations and proves sublinear growth separately.",
+  "source_digest": "e3d5a9dc34c6278c369b541a6a4488c3572d86f500981df296cc2622622c4fd5",
+  "target_id": "proposition"
+}
