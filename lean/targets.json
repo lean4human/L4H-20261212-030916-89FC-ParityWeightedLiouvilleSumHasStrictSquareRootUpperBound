@@ -24,6 +24,30 @@
           "value": "这个猜想为一种计数差寻求带显式常数的一致平方根上界。计数差指整数与其素因子总数奇偶性相同的个数，减去奇偶性不同的个数。"
         }
       },
+      "review": {
+        "boundary_cases": "At one the interval contains just one. At any integral cutoff the last index is included, and at nonintegral cutoffs the bound still uses the original real argument.",
+        "correspondence": {
+          "conclusion": "The parity-weighted sum is strictly less than twenty-three tenths times the square root of the cutoff.",
+          "correspondence": "The target uses an inclusive natural interval up to the natural floor, prime-factor counting with multiplicity, an integer difference as exponent on real negative one, and the same exact strict upper bound.",
+          "definitions": "Equation (1.21) gives the parity-weighted sum, and the article defines the total prime-factor count with multiplicity. The positive-natural summation indices can equivalently be bounded by the floor of the cutoff.",
+          "hypotheses": "The strict upper-bound clause has the inclusive threshold one and quantifies over real cutoffs.",
+          "reviewer": "site-review-Jv98i4p293IwYYWd6EL31p1mMcn_u2Wp_MlbtQITvjc",
+          "scope": "The source independently states this upper bound with its own threshold. Sun also states separate lower-bound and positivity questions for the same sum and three questions for a reciprocal-weighted sum.",
+          "source_statement": "The second inequality of the sentence beginning Moreover in Hypothesis 1.1(i) of the fixed author version asks for the strict upper bound at every real cutoff from one onward."
+        },
+        "dependencies": "The target imports Mathlib and uses definitions of finite intervals, natural floor, prime-factor counting, integer powers on the reals, and real square roots.",
+        "domains": "The cutoff and comparison are real. The summation uses positive natural indices and integer exponents.",
+        "evidence": {
+          "audit_sha256": "62f6ea5d6fd34dd90e0b50687ccf3feae3653b4982e72b532c667f6ba7ea1144",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7c6052d72310b85220237beb02f02ca245d8cf13b83af040ba6ac8c9ba04170f"
+        },
+        "nonvacuity": "One satisfies the cutoff premise and contributes the single summand negative one. Every larger admissible real cutoff has a nonempty index interval.",
+        "preparer": "site-publication-5fe1be6c078d65d30daec56c789bc1fff06de4b6",
+        "reviewer": "site-review-Jv98i4p293IwYYWd6EL31p1mMcn_u2Wp_MlbtQITvjc",
+        "source_sha256": "e3d5a9dc34c6278c369b541a6a4488c3572d86f500981df296cc2622622c4fd5",
+        "target_digest": "90274d1be8a7bffab5df41d8da85f8f8dd3e4b62834111259bdfb7d3235d1768"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "5fe1be6c078d65d30daec56c789bc1fff06de4b6",
         "sha256": "e3d5a9dc34c6278c369b541a6a4488c3572d86f500981df296cc2622622c4fd5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "90274d1be8a7bffab5df41d8da85f8f8dd3e4b62834111259bdfb7d3235d1768"
     }
   }
