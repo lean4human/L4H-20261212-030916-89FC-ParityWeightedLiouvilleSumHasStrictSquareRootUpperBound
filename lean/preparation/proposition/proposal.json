@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Omega(n)$ count the prime factors of the positive integer $n$ with multiplicity, with $\\Omega(1)=0$.",
+      "id": "factor-count",
+      "lean_fragment": "ArithmeticFunction.cardFactors n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every real $x\\ge 1$?",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, 1 ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real cutoff $x\\ge 1$, define\n\n$$S(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}(-1)^{n-\\Omega(n)}.$$",
+      "id": "weighted-sum",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n      (fun n => (-1 : ℝ) ^ ((n : ℤ) - (ArithmeticFunction.cardFactors n : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following inequality hold for every real $x\\ge 1$?\n\n$$S(x)<2.3\\sqrt{x}.$$",
+      "id": "strict-upper-bound",
+      "lean_fragment": "<\n      ((23 : ℝ) / 10) * Real.sqrt x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5fe1be6c078d65d30daec56c789bc1fff06de4b6",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition states the exact upper-bound question for every real cutoff from one onward. The finite sum counts prime factors with multiplicity and includes the endpoint whenever the cutoff is an integer.",
+      "credit": "Zhi-Wei Sun posed the conjecture in the first part of Hypothesis One Point One. He reported verification through one hundred billion and established sublinear growth in Theorem One Point Five.",
+      "motivation": "Sun asks whether the excess of parity agreements over disagreements has a uniform strict upper bound of two point three times the square root of the real cutoff.",
+      "statement": "Let $\\Omega(n)$ count the prime factors of the positive integer $n$ with multiplicity, with $\\Omega(1)=0$. For a real cutoff $x\\ge 1$, define\n\n$$S(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}(-1)^{n-\\Omega(n)}.$$\n\nDoes the following inequality hold for every real $x\\ge 1$?\n\n$$S(x)<2.3\\sqrt{x}.$$",
+      "title": "Sun’s conjectured strict square-root upper bound for the parity-weighted Liouville sum"
+    },
+    "zh": {
+      "contribution": "本条登记原文的严格上界子问。求和从一开始，包含截点向下取整所得的上端点，素因子按重数计，平方根取自实数截点。",
+      "credit": "孙智伟在假设一点一第一部分提出这个猜想，报告了截至一千亿的计算核查，并在定理一点五第一部分证明了次线性增长。",
+      "motivation": "孙智伟询问，对每个不小于一的实数截点，整数与其素因子总数奇偶性相同的个数减去不同的个数，是否严格小于截点平方根的二点三倍。",
+      "statement": "令 $\\Omega(n)$ 表示正整数 $n$ 的素因子总数，按重数计，并取 $\\Omega(1)=0$。对实数截点 $x\\ge 1$，定义\n\n$$S(x)=\\sum_{n=1}^{\\lfloor x\\rfloor}(-1)^{n-\\Omega(n)}.$$\n\n对每个实数 $x\\ge 1$，下列不等式是否成立？\n\n$$S(x)<2.3\\sqrt{x}.$$",
+      "title": "孙智伟关于刘维尔函数奇偶加权和的严格平方根上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-030916-89FC-ParityWeightedLiouvilleSumHasStrictSquareRootUpperBound",
+  "review_scope": {
+    "boundary_cases": "At one the interval contains just one. At any integral cutoff the last index is included, and at nonintegral cutoffs the bound still uses the original real argument.",
+    "correspondence": {
+      "conclusion": "The parity-weighted sum is strictly less than twenty-three tenths times the square root of the cutoff.",
+      "correspondence": "The target uses an inclusive natural interval up to the natural floor, prime-factor counting with multiplicity, an integer difference as exponent on real negative one, and the same exact strict upper bound.",
+      "definitions": "Equation (1.21) gives the parity-weighted sum, and the article defines the total prime-factor count with multiplicity. The positive-natural summation indices can equivalently be bounded by the floor of the cutoff.",
+      "hypotheses": "The strict upper-bound clause has the inclusive threshold one and quantifies over real cutoffs.",
+      "reviewer": "site-review-Jv98i4p293IwYYWd6EL31p1mMcn_u2Wp_MlbtQITvjc",
+      "scope": "The source independently states this upper bound with its own threshold. Sun also states separate lower-bound and positivity questions for the same sum and three questions for a reciprocal-weighted sum.",
+      "source_statement": "The second inequality of the sentence beginning Moreover in Hypothesis 1.1(i) of the fixed author version asks for the strict upper bound at every real cutoff from one onward."
+    },
+    "dependencies": "The target imports Mathlib and uses definitions of finite intervals, natural floor, prime-factor counting, integer powers on the reals, and real square roots.",
+    "domains": "The cutoff and comparison are real. The summation uses positive natural indices and integer exponents.",
+    "nonvacuity": "One satisfies the cutoff premise and contributes the single summand negative one. Every larger admissible real cutoff has a nonempty index interval.",
+    "preparer": "site-publication-5fe1be6c078d65d30daec56c789bc1fff06de4b6",
+    "reviewer": "site-review-Jv98i4p293IwYYWd6EL31p1mMcn_u2Wp_MlbtQITvjc",
+    "source_sha256": "e3d5a9dc34c6278c369b541a6a4488c3572d86f500981df296cc2622622c4fd5",
+    "target_digest": "90274d1be8a7bffab5df41d8da85f8f8dd3e4b62834111259bdfb7d3235d1768"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page seven, Hypothesis One dot One, first part. The definition of the parity-weighted sum is in Equation One dot Twenty-One. The strict upper bound is in the sentence beginning “Moreover”.\n第七页，假设一点一第一部分。公式一点二十一定义奇偶加权和，严格上界见以“Moreover”开头的句子。",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the bound and reported its verification up to one hundred billion. He also proved sublinear growth of the parity-weighted sum in the first part of Theorem One dot Five.\n孙智伟提出此上界，并报告了截至一千亿的核查结果。他还在定理一点五第一部分证明了奇偶加权和的次线性增长。",
+    "revision": "5fe1be6c078d65d30daec56c789bc1fff06de4b6",
+    "sha256": "e3d5a9dc34c6278c369b541a6a4488c3572d86f500981df296cc2622622c4fd5"
+  },
+  "source_digest": "e3d5a9dc34c6278c369b541a6a4488c3572d86f500981df296cc2622622c4fd5",
+  "sources": {
+    "README.md": {
+      "sha256": "e3d5a9dc34c6278c369b541a6a4488c3572d86f500981df296cc2622622c4fd5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 1 ≤ x →\n    Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n      (fun n => (-1 : ℝ) ^ ((n : ℤ) - (ArithmeticFunction.cardFactors n : ℤ))) <\n      ((23 : ℝ) / 10) * Real.sqrt x\n",
+    "state": "preparing",
+    "target_digest": "90274d1be8a7bffab5df41d8da85f8f8dd3e4b62834111259bdfb7d3235d1768"
+  },
+  "target_id": "proposition"
+}
